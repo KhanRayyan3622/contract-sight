@@ -46,24 +46,49 @@ contract-sight/
 1. **Chrome Extension (Manifest V3)**
    - Service worker background script
    - Content script for text selection
-   - Popup UI with React
+   - Popup UI with React and Framer Motion animations
    - Dashboard for saved analyses
+   - Context menu integration
 
-2. **AI Integration**
-   - Chrome AI APIs (`chrome.ai.prompt`, `chrome.ai.summarizer`)
-   - Fallback keyword-based analysis when AI APIs unavailable
-   - Structured JSON output parsing
+2. **Chrome AI Integration (Core Features)**
+   - Full contract analysis: Scans entire contracts for risky clauses
+   - Multiple clause detection: Identifies arbitration, automatic renewal, liability waiver, data sharing, termination, IP ownership, non-compete, and more
+   - Structured JSON output: Returns array of clauses with explanations and risk levels
+   - Chrome AI APIs (`chrome.ai.prompt`, `chrome.ai.summarizer`, `chrome.ai.rewriter`)
+   - Graceful fallback: Keyword-based analysis when Chrome AI APIs unavailable
+   - Risk scoring: Automatic Low/Medium/High risk classification
 
-3. **UI Components**
-   - Popup with clause input and analysis display
-   - Risk level badges (color-coded: Red/High, Yellow/Medium, Green/Low)
-   - Explanation and redline suggestion cards
-   - Save and export functionality
+3. **Enhanced Popup UI**
+   - Three modes: Full Contract, Single Clause, and Compare
+   - Multi-clause display with scrollable card list
+   - Color-coded risk badges (Red/High, Yellow/Medium, Green/Low)
+   - Risk level filtering
+   - Plain English explanations for each clause
+   - Suggested redline with copy functionality
+   - Save and export features
 
-4. **Data Management**
-   - Local storage for saved analyses
+4. **Dashboard with Search & Filter**
+   - View all saved contract and clause analyses
+   - Search by keywords
+   - Filter by risk level (All, High, Medium, Low)
+   - Export selected or all analyses as JSON
+   - Delete individual analyses
+   - Timestamp tracking
+
+5. **Bonus Features**
+   - **Clause Simplifier**: Rewrites legal jargon into plain English using Chrome AI text generation
+   - **Smart Compare**: Compares two contract versions and highlights:
+     - Added clauses (red background)
+     - Removed clauses (blue background)  
+     - Modified clauses (yellow background)
+     - Impact analysis for each change
+   - Context menu: "Scan with ContractSight" on text selection
+
+6. **Data Management**
+   - Chrome local storage for contract and clause analyses
+   - Separate storage for single-clause and full contract analyses
    - JSON export functionality
-   - Dashboard to view and manage saved analyses
+   - Persistent across browser sessions
 
 ## 🚀 Next Steps
 

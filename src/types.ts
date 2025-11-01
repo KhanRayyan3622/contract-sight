@@ -1,3 +1,19 @@
+export interface ClauseResult {
+  clause: string;
+  explanation: string;
+  riskLevel: "Low" | "Medium" | "High";
+  redlineSuggestion: string;
+}
+
+export interface ContractAnalysis {
+  id: string;
+  originalText: string;
+  clauses: ClauseResult[];
+  summary?: string;
+  date: string;
+  filename?: string;
+}
+
 export interface ClauseAnalysis {
   id: string;
   originalText: string;

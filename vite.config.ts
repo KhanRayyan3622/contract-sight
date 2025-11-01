@@ -40,6 +40,19 @@ export default defineConfig({
         if (existsSync(publicDir)) {
           copyRecursiveSync(publicDir, distPublicDir);
         }
+        // Move HTML files from src/ to proper locations
+        const srcPopupHtml = resolve(__dirname, 'dist/src/popup/Popup.html');
+        const distPopupHtml = resolve(__dirname, 'dist/popup/Popup.html');
+        if (existsSync(srcPopupHtml)) {
+          mkdirSync(resolve(__dirname, 'dist/popup'), { recursive: true });
+          copyFileSync(srcPopupHtml, distPopupHtml);
+        }
+        const srcDashboardHtml = resolve(__dirname, 'dist/src/dashboard/Dashboard.html');
+        const distDashboardHtml = resolve(__dirname, 'dist/dashboard/Dashboard.html');
+        if (existsSync(srcDashboardHtml)) {
+          mkdirSync(resolve(__dirname, 'dist/dashboard'), { recursive: true });
+          copyFileSync(srcDashboardHtml, distDashboardHtml);
+        }
       },
     },
   ],
